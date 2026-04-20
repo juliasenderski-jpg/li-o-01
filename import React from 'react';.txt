@@ -1,0 +1,19 @@
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createStackNavigator } from '@react-navigation/stack';
+
+import BuscaScreen from './screens/BuscaScreen';
+import ClimaScreen from './screens/ClimaScreen';
+
+const Stack = createStackNavigator();
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen name="Busca" component={BuscaScreen} />
+        <Stack.Screen name="Clima" component={ClimaScreen} />
+      </Stack.Navigator>
+    </NavigationContainer>
+  );
+}

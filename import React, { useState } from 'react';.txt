@@ -1,0 +1,75 @@
+import React, { useState } from 'react';
+import {
+  View,
+  TextInput,
+  Button,
+  StyleSheet,
+  ActivityIndicator,
+  Text
+} from 'react-native';
+
+export default function BuscaScreen({ navigation }) {
+  const [cidade, setCidade] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [erro, setErro] = useState('');
+
+  const buscarClima = async () => {
+    if (!cidade) return;
+
+    setLoading(true);
+    setErro('');
+
+    try {
+      const response = await fetch(
+        `https://api.openweathermap.org/data/2.5/weather?q=${cidade}&appid=SUA_API_KEY&units=metric&lang=pt_br`
+      );
+
+      const dados = await response.json();
+
+      if (dados.cod !== 200) {
+        setErro('Cidade não encontrada');
+      } else {
+        navigation.navigate('Clima', { dados });
+      }
+
+    } catch (error) {
+      setErro('Erro na requisição');
+    }
+
+    setLoading(false);
+  };
+
+  return (
+    <View style={styles.container}>
+      <TextInput
+        placeholder="Digite a cidade"
+        style={styles.input}
+        value={cidade}
+        onChangeText={setCidade}
+      />
+
+      <Button title="Buscar" onPress={buscarClima} />
+
+      {loading && <ActivityIndicator size="large" />}
+
+      {erro ? <Text style={styles.erro}>{erro}</Text> : null}
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    padding: 20,
+  },
+  input: {
+    borderWidth: 1,
+    marginBottom: 10,
+    padding: 10,
+  },
+  erro: {
+    color: 'red',
+    marginTop: 10,
+  }
+});
